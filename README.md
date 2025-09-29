@@ -26,18 +26,18 @@ TRON DAO sponsorlu etkinlikte "Çarkı Çevir - Hediyeni Kap" uygulaması. Kulla
 
 1. Bağımlılıkları yükleyin:
 ```bash
-pnpm install
+npm install
 ```
 
 2. Ortam değişkenlerini ayarlayın:
 ```bash
-# .env.local dosyası oluşturun
+# .env dosyası oluşturun
 VITE_ADMIN_PIN=4782
 ```
 
 3. Geliştirme sunucusunu başlatın:
 ```bash
-pnpm dev
+npm run dev
 ```
 
 4. Tarayıcıda `http://localhost:3000` adresini açın.
@@ -46,19 +46,38 @@ pnpm dev
 
 ```bash
 # Production build
-pnpm build
+npm run build
 
 # Preview
-pnpm preview
+npm run preview
 ```
 
 ### Vercel Deploy
 
-1. Vercel hesabınıza giriş yapın
-2. GitHub repository'nizi bağlayın
-3. Build komutunu `pnpm build` olarak ayarlayın
-4. Output directory'yi `dist` olarak ayarlayın
-5. Deploy edin
+1. **Vercel CLI ile hızlı deploy:**
+```bash
+# Vercel CLI'yi yükleyin
+npm i -g vercel
+
+# Projeyi deploy edin
+vercel
+
+# Production'a deploy edin
+vercel --prod
+```
+
+2. **Vercel Dashboard ile deploy:**
+   - Vercel hesabınıza giriş yapın
+   - GitHub repository'nizi bağlayın
+   - Framework Preset: **Vite** seçin
+   - Build Command: `npm run build` (otomatik)
+   - Output Directory: `dist` (otomatik)
+   - Environment Variables: `VITE_ADMIN_PIN=4782` ekleyin
+   - Deploy edin
+
+3. **Otomatik Deploy:**
+   - `vercel.json` dosyası zaten yapılandırılmış
+   - GitHub'a push yaptığınızda otomatik deploy olur
 
 ## Kullanım
 
@@ -136,3 +155,4 @@ Bu proje TRON DAO etkinliği için geliştirilmiştir.
 ## Destek
 
 Herhangi bir sorun yaşarsanız, lütfen GitHub Issues bölümünden bildirin.
+
